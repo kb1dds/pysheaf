@@ -171,12 +171,12 @@ class Cell:
       assignment_comparisions = []
       if self.mDataAssignmentPresent == True: 
          for assignment in tmp_assignments:
-            assignment_comparisions.append(self.Compare(self.mDataAssignment.mValue,assignment.mValue))
+            assignment_comparisions.append(self.Compare(assignment.mValue,self.mDataAssignment.mValue))
       if self.mExtendedAssignmentConsistancyWeight is not None:
          for current_assignment_index in range(len(tmp_assignments)):
             for test_assignment_index in range(len(tmp_assignments)):
                if current_assignment_index != test_assignment_index:
-                  assignment_comparisions.append(self.Compare(tmp_assignments[current_assignment_index].mValue,tmp_assignments[test_assignment_index].mValue)*self.mExtendedAssignmentConsistancyWeight)
+                  assignment_comparisions.append(self.Compare(tmp_assignments[test_assignment_index].mValue)*self.mExtendedAssignmentConsistancyWeight,tmp_assignments[current_assignment_index].mValue)
       
       return np.linalg.norm(np.array(assignment_comparisions,dtype='float'),ord=numpyNormType) # ComputeConsistency
 
