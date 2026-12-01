@@ -176,7 +176,7 @@ class Cell:
          for current_assignment_index in range(len(tmp_assignments)):
             for test_assignment_index in range(len(tmp_assignments)):
                if current_assignment_index != test_assignment_index:
-                  assignment_comparisions.append(self.Compare(tmp_assignments[test_assignment_index].mValue*self.mExtendedAssignmentConsistancyWeight,tmp_assignments[current_assignment_index].mValue))
+                  assignment_comparisions.append(self.Compare(tmp_assignments[test_assignment_index].mValue,tmp_assignments[current_assignment_index].mValue)*self.mExtendedAssignmentConsistancyWeight)
       
       return np.linalg.norm(np.array(assignment_comparisions,dtype='float'),ord=numpyNormType) # ComputeConsistency
 
